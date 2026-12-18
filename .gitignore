@@ -1,0 +1,9 @@
+# Only the page, videos, posters and the link-preview image go online.
+# Private notes and build files stay on this computer.
+README.md
+build_media*.py
+*.log
+index_pre*.html
+_pass*
+*.fit.mp4
+__pycache__/

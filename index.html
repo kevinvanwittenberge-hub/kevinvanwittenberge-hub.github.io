@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin van Wittenberge · Video ad editor</title>
+<meta name="robots" content="noindex, nofollow"><!-- not in Google until Somerwell + DRM Lab say yes; delete this line to list it -->
+<meta name="description" content="Video ad editor: AI drama and dialogue, AI UGC, animation, real footage. Eight ads with my role and why each is built the way it is.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kevin van Wittenberge · Video ad editor">
+<meta property="og:description" content="AI drama and dialogue, AI UGC, animation, real footage. Eight ads with my role and why each is built the way it is.">
+<meta property="og:url" content="https://kevinvanwittenberge-hub.github.io/">
+<meta property="og:image" content="https://kevinvanwittenberge-hub.github.io/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #111110; --card: #1a1a18; --line: #2a2a27; --text: #f2f0ea; --muted: #9b988f; --accent: #e4ff5c;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.55 Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 34px 0 26px; }
+  .name { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+  .role { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .btn { display: inline-block; background: var(--accent); color: #111; font-weight: 700; font-size: 15px; text-decoration: none;
+         padding: 11px 22px; border-radius: 999px; white-space: nowrap; }
+  .btn:hover { filter: brightness(0.92); }
+
+  .label { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  section { padding: 30px 0 46px; border-top: 1px solid var(--line); }
+  section > .label { display: block; margin-bottom: 22px; }
+
+  /* top three: three phones in a row */
+  .top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .phone { position: relative; aspect-ratio: 9 / 16; border-radius: var(--radius); overflow: hidden; background: #000;
+           box-shadow: 0 0 0 1px var(--line); }
+  .phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .top .phone { margin-bottom: 18px; }
+
+  h3 { font-size: 19px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .brand { color: var(--muted); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .chip { font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+  .result { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+  .result::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  p.k { font-size: 14.5px; color: #d6d3cb; margin-bottom: 8px; }
+  p.k b { color: var(--text); font-weight: 600; }
+
+  /* one ad per row: phone left, words right */
+  .row { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: start; padding: 8px 0; }
+  .row + .row { margin-top: 34px; }
+  .row .words { padding-top: 6px; max-width: 560px; }
+
+  /* several phones in one card (hooks, raw -> final) */
+  .multi { display: grid; gap: 22px; margin-bottom: 22px; }
+  .multi.three { grid-template-columns: repeat(3, 1fr); max-width: 900px; }
+  .multi.two { grid-template-columns: repeat(2, 1fr); max-width: 620px; }
+  .cap { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
+  .cap b { color: var(--text); display: block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
+  .wide .words { max-width: 760px; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 60px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  footer .big { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+
+  @media (max-width: 820px) {
+    .wrap { padding: 0 18px; }
+    header { flex-direction: column; align-items: flex-start; }
+    .top, .multi.three, .multi.two { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%;
+                                     overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+    .top > *, .multi > * { scroll-snap-align: start; }
+    .row { grid-template-columns: 1fr; gap: 16px; }
+    .row .phone { max-width: 320px; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="name">Kevin van Wittenberge</div>
+    <div class="role">Video ad editor · AI drama and dialogue, AI UGC, animation, real footage</div>
+  </div>
+  <a class="btn" href="mailto:YOUR-EMAIL-HERE">Contact me</a>
+</header>
+
+<!-- TOP THREE: visible without scrolling -->
+<section>
+  <span class="label">Start here</span>
+  <div class="top">
+
+    <article>
+      <div class="phone"><video src="videos/sw69-roundtable.mp4" poster="posters/sw69-roundtable.jpg" controls playsinline preload="metadata"></video></div>
+      <h3><span class="brand">Somerwell ·</span> Four challengers, one nun</h3>
+      <div class="chips"><span class="chip">AI dialogue</span><span class="chip">6 AI characters</span><span class="chip">3:42</span></div>
+      <p class="k"><b>My role:</b> the AI production and the edit: casting, every shot, the voices, the cut, sound and captions. Script and brief by the client.</p>
+      <p class="k"><b>Why it's built this way:</b> a podcast roundtable, like the client's reference. Four hard questions, one calm answer each. Reactions carry the pauses, every answer lands on her face, and the captions light up word by word so it works with the sound off.</p>
+    </article>
+
+    <article>
+      <div class="phone"><video src="videos/zoyava-halloween.mp4" poster="posters/zoyava-halloween.jpg" controls playsinline preload="metadata"></video></div>
+      <h3><span class="brand">Zoyava ·</span> Halloween negotiation</h3>
+      <div class="chips"><span class="chip">3D AI animation</span><span class="chip">0:41</span></div>
+      <div class="result">Went live in Zoyava's ad account (Oct 2026)</div>
+      <p class="k"><b>My role:</b> concept, script, AI visuals and edit.</p>
+      <p class="k"><b>Why it's built this way:</b> it opens on a moment every mom knows, kids bargaining over candy, and pays it off with the one thing nobody argues about: the gummy.</p>
+    </article>
+
+    <article>
+      <div class="phone"><video src="videos/ad3-ai-ugc.mp4" poster="posters/ad3-ai-ugc.jpg" controls playsinline preload="metadata"></video></div>
+      <h3><span class="brand">Somerwell ·</span> One Bible question cost me 43 minutes</h3>
+      <div class="chips"><span class="chip">AI UGC</span><span class="chip">2:18</span></div>
+      <p class="k"><b>My role:</b> the AI creator, every shot, the phone screens, the cut and captions. Script by the client.</p>
+      <p class="k"><b>Why it's built this way:</b> shot like real UGC. She talks to her phone in a parked car, then a timestamped phone spiral at her kitchen table (7:04 PM onward) shows the problem before the book solves it.</p>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <span class="label">AI drama</span>
+  <div class="row">
+    <div class="phone"><video src="videos/sw41-christmas.mp4" poster="posters/sw41-christmas.jpg" controls playsinline preload="none"></video></div>
+    <div class="words">
+      <h3><span class="brand">Somerwell ·</span> The Christmas dinner</h3>
+      <div class="chips"><span class="chip">AI short film</span><span class="chip">9:09</span></div>
+      <p class="k"><b>My role:</b> the AI production and the edit: casting, every shot, the voices, the cut, sound and captions. Script by the client.</p>
+      <p class="k"><b>Why it's built this way:</b> a full story with one cast that stays the same from scene to scene: a fight at the dinner table, a fall on the ice, the hospital, the Easter Vigil. It opens on the fall, so the first second already has the drama.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="label">Animation</span>
+
+  <div class="wide">
+    <h3><span class="brand">Zoyava ·</span> The spray breakup letter: one body, three hooks</h3>
+    <div class="chips"><span class="chip">Papercut animation</span><span class="chip">0:53</span><span class="chip">3 hooks</span></div>
+    <div class="result">Went live in Zoyava's ad account (Oct 2026)</div>
+    <div class="multi three">
+      <div><div class="phone"><video src="videos/zoyava-spray-h1.mp4" poster="posters/zoyava-spray-h1.jpg" controls playsinline preload="none"></video></div>
+        <p class="cap"><b>Hook 1 · the reframe</b>"The zeolite was never the problem. The spray was."</p></div>
+      <div><div class="phone"><video src="videos/zoyava-spray-h2.mp4" poster="posters/zoyava-spray-h2.jpg" controls playsinline preload="none"></video></div>
+        <p class="cap"><b>Hook 2 · the challenge</b>"Grab your kid's zeolite spray. Find the milligrams per serving. I'll wait."</p></div>
+      <div><div class="phone"><video src="videos/zoyava-spray-h3.mp4" poster="posters/zoyava-spray-h3.jpg" controls playsinline preload="none"></video></div>
+        <p class="cap"><b>Hook 3 · the letter</b>"I just broke up with my son's zeolite spray. Here's the letter."</p></div>
+    </div>
+    <div class="words">
+      <p class="k"><b>My role:</b> concept, script, animation and edit.</p>
+      <p class="k"><b>Why it's built this way:</b> one body and three ways in, to find which opening stops a mom who already buys the spray: a new way to see it, a challenge to check her own label, or the breakup letter itself.</p>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top: 46px;">
+    <div class="phone"><video src="videos/keeps-dht.mp4" poster="posters/keeps-dht.jpg" controls playsinline preload="none"></video></div>
+    <div class="words">
+      <h3><span class="brand">Keeps ·</span> DHT, honestly</h3>
+      <div class="chips"><span class="chip">3D AI animation</span><span class="chip">1:15</span></div>
+      <p class="k"><b>My role:</b> concept, script, AI visuals and edit.</p>
+      <p class="k"><b>Why it's built this way:</b> it makes the science simple. DHT is a small, smug villain, and the side effect every man worries about gets a straight answer with real numbers.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="label">Real footage</span>
+  <div class="wide">
+    <h3><span class="brand">The DRM Lab ·</span> Katie's testimonial, from raw to ad</h3>
+    <div class="chips"><span class="chip">Real footage</span><span class="chip">3:53 raw → 1:05 ad</span></div>
+    <div class="multi two">
+      <div><div class="phone"><video src="videos/drmlab-katie-raw.mp4" poster="posters/drmlab-katie-raw.jpg" controls playsinline preload="none"></video></div>
+        <p class="cap"><b>What I got</b>A 3:53 webcam video from a customer (first 40 s shown).</p></div>
+      <div><div class="phone"><video src="videos/drmlab-katie.mp4" poster="posters/drmlab-katie.jpg" controls playsinline preload="none"></video></div>
+        <p class="cap"><b>What I made</b>The 1:05 ad.</p></div>
+    </div>
+    <div class="words">
+      <p class="k"><b>My role:</b> the edit, from the brand's raw customer video.</p>
+      <p class="k"><b>Why it's built this way:</b> her strongest line goes first (she had already tried lasers), the stumbles and long pauses come out without cutting into a word, and the before/after photo comes in right where she talks about it.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="label">Long form</span>
+  <div class="row">
+    <div class="phone"><video src="videos/koprez-vsl.mp4" poster="posters/koprez-vsl.jpg" controls playsinline preload="none"></video></div>
+    <div class="words">
+      <h3><span class="brand">Koprez ·</span> Plantar fasciitis</h3>
+      <div class="chips"><span class="chip">Video sales letter</span><span class="chip">3:19</span></div>
+      <p class="k"><b>My role:</b> script and edit, built from the brand's AI clips, stock footage and animated scenes.</p>
+      <p class="k"><b>Why it's built this way:</b> it follows the buyer's morning: the painful first step out of bed, why the pain keeps coming back (worn tissue, not inflammation) shown in 3D anatomy, then the sleeve that takes the load off.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="big">Need ads like these?</div>
+  <a class="btn" href="mailto:YOUR-EMAIL-HERE">Contact me</a>
+</footer>
+
+</div>
+<script>
+  // one video at a time: starting one pauses the others
+  const vids = [...document.querySelectorAll("video")];
+  vids.forEach(v => v.addEventListener("play", () => vids.forEach(o => { if (o !== v) o.pause(); })));
+</script>
+</body>
+</html>
