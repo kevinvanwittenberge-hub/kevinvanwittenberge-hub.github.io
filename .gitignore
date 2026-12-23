@@ -7,3 +7,5 @@ index_pre*.html
 _pass*
 *.fit.mp4
 __pycache__/
+README_pre*.md
+og_pre*.jpg
